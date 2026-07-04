@@ -28,9 +28,18 @@ def normalize_articles(articles: list[dict]) -> list[dict]:
     return result
 
 
-def build_html_report(articles: list[dict]) -> str:
+def build_html_report(articles: list[dict], summary: str = "") -> str:
     now = datetime.now()
     date_str = f"{now.year}년 {now.month}월 {now.day}일"
+
+    if summary:
+        summary_html = f"""
+  <div style="background:#f0f7ff; border-left:4px solid #1a73e8; padding:16px 20px; margin-bottom:28px; border-radius:4px;">
+    <h3 style="margin:0 0 10px 0; font-size:15px; color:#1a73e8;">이번 주 모바일신분증 뉴스 요약</h3>
+    <p style="margin:0; font-size:14px; line-height:1.7; color:#333;">{summary}</p>
+  </div>"""
+    else:
+        summary_html = ""
 
     if articles:
         items_html = "\n".join(
@@ -55,6 +64,7 @@ def build_html_report(articles: list[dict]) -> str:
     모바일신분증 뉴스 리포트
   </h2>
   <p style="color:#777; font-size:13px;">생성일시: {date_str} · 총 {len(articles)}건</p>
+  {summary_html}
   {items_html}
   <hr style="border:none; border-top:1px solid #eee; margin-top:32px;">
   <p style="color:#aaa; font-size:11px;">본 메일은 자동 발송되었습니다.</p>
